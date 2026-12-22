@@ -1,0 +1,21 @@
+.nav-container {
+    display: block;
+    border: 1px solid black;
+}
+
+.nav-list{
+    display: flex;
+    flex-direction: row;
+    text-decoration: none;
+}
+
+.nav-item {
+    text-decoration: none;
+    list-style: none;
+    padding: 5px;
+}
+
+.active {
+    background-color: blue;
+    color: white; 
+}
