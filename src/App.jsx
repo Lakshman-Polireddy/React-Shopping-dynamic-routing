@@ -8,10 +8,29 @@ import NotFoundPage from "./components/Router-DOM/NotFoundPage";
 import Navbar from "./components/Router-DOM/Navbar";
 import Product from "./components/Router-DOM/Product";
 import ProductDetails from "./components/Router-DOM/ProductDetails"
+import NewTrend from "./components/Router-DOM/NewTrend"
+import Offers from "./components/Router-DOM/Offers"
+import LoginPage from "./components/UseNavigate/LoginPage";
+import SignInPage from "./components/UseNavigate/SignInPage";
+import {AuthProvider} from "./components/UseNavigate/AuthContext"
 
 function App() {
   const router = createBrowserRouter([
-    { path: "/", element: <Home /> },
+    { path: "/", element: <LoginPage /> },
+    { path: "/register", element: <SignInPage /> },
+    {
+      path: "/home", element: <Home />,
+      children: [
+        {
+          path: "new-trand",
+          element: <NewTrend />
+        },
+        {
+          path: "offers",
+          element: <Offers />
+        }
+      ]
+    },
     {
       path: "/product",
       element: (
@@ -36,9 +55,12 @@ function App() {
   ]);
 
   return (
-    <ProductProvider>
-      <RouterProvider router={router} />
-    </ProductProvider>
+    <AuthProvider>
+      <ProductProvider>
+        <RouterProvider router={router} />
+      </ProductProvider>
+    </AuthProvider>
+
   );
 }
 
